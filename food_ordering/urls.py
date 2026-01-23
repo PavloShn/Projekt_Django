@@ -16,7 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+
+@api_view(['GET'])
+def api_test(request):
+    return Response({"message": "DRF działa poprawnie"})
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/test/', api_test),
 ]
