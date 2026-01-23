@@ -25,6 +25,5 @@ def api_test(request):
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/test/', api_test),
     path('api/orders/', include('orders.urls')),
 ]
