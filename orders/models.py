@@ -5,7 +5,7 @@ from django.contrib.auth.models import User
 class Order(models.Model):
     STATUS_CHOICES = [
         ('NEW', 'New'),
-        ('IN_PROGRESS', 'In progress'),
+        ('IN_PROGRESS', 'In_progress'),
         ('DELIVERED', 'Delivered'),
     ]
 
