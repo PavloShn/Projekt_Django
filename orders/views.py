@@ -12,7 +12,11 @@ class OrderListCreateView(generics.ListCreateAPIView):
     serializer_class = OrderSerializer
 
     def get_queryset(self):
+        user = self.request.user
+        if user.is_staff:
+            return Order.objects.all()
         return Order.objects.filter(user=self.request.user)
+
     
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
@@ -25,9 +29,6 @@ class OrderDetailView(generics.RetrieveAPIView):
         return Order.objects.filter(user=self.request.user)
     
 class OrderStatusUpdateView(generics.UpdateAPIView):
-    permission_classes = [IsAuthenticated, IsAdminUser]
+    permission_classes = [IsAdminUser]
     serializer_class = OrderStatusSerializer
-
-    def get_queryset(self):
-        return Order.objects.filter(user=self.request.user)
-    
+    queryset = Order.objects.all()

@@ -129,3 +129,6 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.AllowAny',
     ],
 }
+
+LOGIN_REDIRECT_URL = "/api/orders/"
+LOGOUT_REDIRECT_URL = "/api/auth/login/"

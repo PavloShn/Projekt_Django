@@ -26,4 +26,6 @@ def api_test(request):
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/orders/', include('orders.urls')),
+
+    path('api/auth/', include('rest_framework.urls')),
 ]
