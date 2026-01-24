@@ -39,7 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'rest_framework',
-    'restaurants'
+    'restaurants',
+    'rest_framework.authtoken',
 ]
 
 MIDDLEWARE = [
