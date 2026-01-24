@@ -1,11 +1,13 @@
 from rest_framework.viewsets import ModelViewSet
 from .models import Restaurant, Menu, Product
 from .serializers import RestaurantSerializer, MenuSerializer, ProductSerializer
+from rest_framework.permissions import IsAuthenticatedOrReadOnly
 
 
 class RestaurantViewSet(ModelViewSet):
     queryset = Restaurant.objects.all()
     serializer_class = RestaurantSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
     def get_queryset(self):
         queryset = super().get_queryset()
@@ -21,6 +23,7 @@ class RestaurantViewSet(ModelViewSet):
 class MenuViewSet(ModelViewSet):
     queryset = Menu.objects.all()
     serializer_class = MenuSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
     def get_queryset(self):
         queryset = super().get_queryset()
@@ -35,6 +38,7 @@ class MenuViewSet(ModelViewSet):
 class ProductViewSet(ModelViewSet):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
     def get_queryset(self):
         queryset = super().get_queryset()
