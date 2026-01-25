@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'restaurants',
     'rest_framework.authtoken',
+    'orders',
 ]
 
 MIDDLEWARE = [
@@ -134,3 +135,6 @@ REST_FRAMEWORK = {
         'rest_framework.authentication.TokenAuthentication',
     ],
 }
+
+LOGIN_REDIRECT_URL = "/api/orders/"
+LOGOUT_REDIRECT_URL = "/api/auth/login/"
