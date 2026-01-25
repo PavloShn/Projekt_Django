@@ -42,7 +42,7 @@ class ProductViewSet(ModelViewSet):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        queryset = queryset.filter(is_active=True)
+        queryset = queryset.filter(available=True)
 
         menu_id = self.request.query_params.get('menu')
         restaurant_id = self.request.query_params.get('restaurant')
