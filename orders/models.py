@@ -1,5 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
+
+from restaurants.models import Product
 # Create your models here.
 
 class Order(models.Model):
@@ -17,6 +19,6 @@ class Order(models.Model):
 
 class OrderItem(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
-    product_name = models.CharField(max_length=100)
+    product = models.ForeignKey(Product, on_delete=models.PROTECT, related_name='order_items',null=True, blank=True)
     quantity = models.IntegerField(default=1)
-    price = models.DecimalField(max_digits=8, decimal_places=2)
+    
